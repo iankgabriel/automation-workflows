@@ -1,7 +1,7 @@
 # Invoice/Document Processing & Validation
 
 **Platform:** Make  
-**Tools:** Google Sheets, Router, Filters, Webhooks, JSON
+**Tools:** Webhooks, Google Sheets, Router, Filters, Slack
 
 Checks each incoming invoice against a Google Sheet of purchase orders, then marks it as approved, flags a price mismatch, or reports a missing PO.
 
@@ -17,7 +17,7 @@ Checks each incoming invoice against a Google Sheet of purchase orders, then mar
 
 - Every invoice is checked against the sheet as soon as it arrives
 - Mismatches are flagged in Slack right away
-- Approved invoices are logged automatically
+- Approved invoices are logged to a sheet and confirmed in Slack
 
 ## How I built it
 

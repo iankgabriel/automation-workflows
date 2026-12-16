@@ -1,15 +1,15 @@
 # AI Inbox Triage & Routing
 
 **Platform:** Zapier  
-**Tools:** Webhooks by Zapier, Paths, Slack, Custom Request, Groq API
+**Tools:** Webhooks by Zapier, Groq, Paths, Slack
 
-Labels each incoming message as Sales, Support, or Spam, then uses Paths to draft a reply and alert the right Slack channel. Spam skips the reply step entirely.
+Labels each incoming message as Sales, Support, or Spam, then uses Paths to draft a reply and post it to Slack. Spam skips the reply step entirely.
 
 **Result:** Same cost split as the other versions, built with Zapier's Paths
 
 ## Before
 
-- Every message had to be opened and read before anyone knew if it mattered
+- Every message had to be opened before anyone knew if it mattered
 - Sales inquiries sat in the same pile as promotional spam
 - There was no way to see how much of the AI budget went to messages that didn't need a reply
 
@@ -21,7 +21,7 @@ Labels each incoming message as Sales, Support, or Spam, then uses Paths to draf
 
 ## How I built it
 
-The biggest problem here came from the AI request itself. Zapier's standard Webhooks POST action can't send a nested JSON body properly, and it quietly breaks the arrays the Groq API expects. Switching to Custom Request fixed it, because it lets you paste the full JSON body as one block. Without that change, every request fails without a clear reason, and it's an easy trap to fall into the first time you connect Zapier to an API like this.
+The first Groq step has one job: read the sender, subject, and message, and reply with a single word, Sales, Support, or Spam. Its output is capped at 60 tokens, so the label stays clean enough for Paths to match without any cleanup. Sales and Support each get their own Groq step that drafts a reply, and Spam goes straight to a short Slack note with no AI call at all. Every message ends up in one Slack channel, so the team sees the label and the draft side by side in one place.
 
 ## Screenshots
 

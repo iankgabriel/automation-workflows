@@ -1,9 +1,9 @@
 # AI Research Agent (RAG-grounded)
 
 **Platform:** n8n  
-**Tools:** AI Agent, Vector Store, Embeddings, Groq Chat Model, Google Gemini, Simple Memory, Webhook
+**Tools:** Webhook, AI Agent, Groq Chat Model, Simple Vector Store, Gemini Embeddings, Simple Memory
 
-An AI agent that searches a small knowledge base before it answers, says so when the answer isn't there, and remembers earlier questions within the same conversation.
+An AI agent that searches a small FAQ knowledge base (shipping, returns, warranty, hours, and pricing for a demo store) before it answers, says so when the answer isn't there, and remembers earlier questions within the same conversation.
 
 **Result:** The agent admits when it doesn't know instead of making something up
 
@@ -21,7 +21,7 @@ An AI agent that searches a small knowledge base before it answers, says so when
 
 ## How I built it
 
-This is the most involved build in my portfolio. It uses n8n's AI Agent node with a vector store connected as a search tool, so the agent looks things up before it answers instead of relying on the model's general knowledge. The first thing I tested was a question the FAQ doesn't cover, to make sure it would admit that rather than invent an answer. That's the main reason to ground an agent in real documents. For memory, the webhook payload includes a session ID, since a webhook on its own has no way of knowing which conversation a new message belongs to.
+This build uses n8n's AI Agent node with a vector store connected as a search tool, so the agent looks things up before it answers instead of relying on the model's general knowledge. The first thing I tested was a question the FAQ doesn't cover, to make sure it would admit that rather than invent an answer. That's the main reason to ground an agent in real documents. For memory, the webhook payload includes a session ID, since a webhook on its own has no way of knowing which conversation a new message belongs to. The memory keeps the last 10 exchanges of each conversation.
 
 ## Screenshots
 

@@ -1,7 +1,7 @@
 # AI Inbox Triage & Routing
 
 **Platform:** n8n  
-**Tools:** Webhook, Switch, Slack, Groq API, Edit Fields, JSON
+**Tools:** Webhook, Edit Fields, Basic LLM Chain, Groq Chat Model, Switch, Slack
 
 The same labeling and routing idea as my Make version, rebuilt in n8n with a Switch node and its built-in Slack integration.
 
@@ -9,7 +9,7 @@ The same labeling and routing idea as my Make version, rebuilt in n8n with a Swi
 
 ## Before
 
-- Every message had to be opened and read before anyone knew if it mattered
+- Every message had to be opened before anyone knew if it mattered
 - Sales inquiries sat in the same pile as promotional spam
 - There was no way to see how much of the AI budget went to messages that didn't need a reply
 
@@ -21,7 +21,7 @@ The same labeling and routing idea as my Make version, rebuilt in n8n with a Swi
 
 ## How I built it
 
-n8n's Switch node works a lot like Make's Router, so the branching came together quickly. The tricky part was the data. Once the Groq request runs, its response replaces the original message data, so the sender, subject, and body are no longer in the current item. To use them further down the branch, I had to reference the earlier node by name. It's a small detail, but it's the kind of thing that breaks a first n8n build without an obvious error.
+n8n's Switch node works a lot like Make's Router, so the branching came together quickly. The tricky part was the data. Once the LLM chain runs, its output replaces the original message data, so the sender, subject, and body are no longer in the current item. To use them further down the branch, I had to reference the earlier node by name. It's a small detail, but it's the kind of thing that breaks a first n8n build without an obvious error.
 
 ## Screenshots
 

@@ -16,12 +16,12 @@ Follows up with new leads using tags and timed waits, from the first text messag
 ## After
 
 - Every form submission gets an instant text and email
-- Quiet leads trigger a team alert, then a follow-up text if they stay quiet
+- Leads nobody has contacted trigger a team alert, and anyone who still hasn't booked gets a follow-up text
 - Booking an appointment updates the opportunity and the pipeline automatically
 
 ## How I built it
 
-When someone fills out the form, they get a text and an email right away. The workflow then waits and checks for a Contacted tag. If the tag still isn't there, it alerts the team so someone can reach out personally. If the lead still hasn't booked after another wait, it sends one more text before letting them go. A separate trigger watches for booked appointments and creates or updates the opportunity, which moves the lead to Estimate Scheduled on the pipeline board. No AI here, just tags and wait steps.
+When someone fills out the form, they get a text and an email right away. After a wait, a Condition checks for a Contacted tag. If it isn't there, the team gets an alert so someone can reach out personally. Either way, after another wait the workflow checks for a Booked tag: leads who still haven't booked get one more text, and the rest are tagged and left alone. A separate trigger watches for booked appointments, creates or updates the opportunity, and adds a tag, which moves the lead to Estimate Scheduled on the pipeline board. No AI here, just tags, waits, and conditions.
 
 ## Screenshots
 

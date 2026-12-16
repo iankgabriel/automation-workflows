@@ -21,7 +21,7 @@ Texts back every missed call within moments, with different wording during and a
 
 ## How I built it
 
-Unlike my other GHL builds, this one branches on the time of day instead of tags. After a missed call, the workflow waits briefly, then a Condition step checks whether the call came in during business hours. Each branch sends its own text, creates the opportunity, and notifies the team. I also added a third branch for calls that don't match either condition, such as one that lands exactly on the cutoff time, so nothing falls through the gap.
+Unlike my other two GHL builds, this one branches on the time of day instead of tags. After a missed call, the workflow waits briefly, then a Condition step checks whether the call came in during business hours. Business hours run from 9:00 AM to 5:45 PM. Each branch sends its own text, notifies the team, and creates or updates the opportunity. I also added a fallback branch for any call that doesn't match either time check, so no caller is left without a reply.
 
 ## Screenshots
 

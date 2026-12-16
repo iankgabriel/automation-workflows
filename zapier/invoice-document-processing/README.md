@@ -1,7 +1,7 @@
 # Invoice/Document Processing & Validation
 
 **Platform:** Zapier  
-**Tools:** Google Sheets, Code by Zapier, Paths, Webhooks by Zapier
+**Tools:** Webhooks by Zapier, Google Sheets, Code by Zapier, Paths, Slack
 
 Checks each invoice against a Google Sheets record and routes it as approved, mismatched, or missing, using simple logic with no AI involved.
 
@@ -17,11 +17,11 @@ Checks each invoice against a Google Sheets record and routes it as approved, mi
 
 - Every invoice is checked against the sheet as soon as it arrives
 - Mismatches are flagged in Slack right away
-- Approved invoices are logged automatically
+- Approved invoices are logged to a sheet and confirmed in Slack
 
 ## How I built it
 
-This one runs on a Google Sheets lookup and Paths, with no code step needed for the comparison. The thing I paid attention to was the order of the Paths. The Missing path is checked first, because once you know the record exists, every later path can compare amounts without checking again. Putting it anywhere else would have meant repeating the same check in every branch.
+A Google Sheets lookup finds the PO, then a short Code by Zapier step does the comparison and returns one status. If the PO has no expected amount, the status is missing. If the amounts differ by more than one cent, it's a discrepancy. Otherwise it's valid. Each Path only has to check that single status, so the rules live in one place instead of being repeated in every branch. Valid invoices are added to an approved sheet and confirmed in Slack, and mismatches and missing POs each get their own Slack alert.
 
 ## Screenshots
 

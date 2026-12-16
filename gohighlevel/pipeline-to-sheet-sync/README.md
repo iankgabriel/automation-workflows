@@ -3,7 +3,7 @@
 **Platform:** GoHighLevel  
 **Tools:** Zapier, LeadConnector, Google Sheets, Pipeline Triggers
 
-Watches for pipeline stage changes in GoHighLevel and writes the lead's details into a Google Sheet, so there's always an up-to-date copy outside the CRM.
+Watches for pipeline stage changes in GoHighLevel and writes the lead's name, contact details, flooring type, timeline, and source into a Google Sheet, so there's always an up-to-date copy outside the CRM.
 
 **Result:** The CRM's lead data now has a live, shareable copy in Google Sheets
 
@@ -21,7 +21,7 @@ Watches for pipeline stage changes in GoHighLevel and writes the lead's details 
 
 ## How I built it
 
-This build is more about connecting two tools than complex logic. Zapier's LeadConnector trigger watches for a stage change in GoHighLevel, and a Google Sheets action adds the lead's details as a new row. I kept it to two steps with no branching, because the job is reliable syncing and nothing more. In practice, it means an owner can share leads with a subcontractor or a reporting sheet without handing out access to their CRM.
+This build is more about connecting two tools than complex logic. Zapier's LeadConnector trigger watches for a stage change in GoHighLevel, and a Google Sheets action adds the lead's details as a new row. I kept it to two steps with no branching, because the job is reliable syncing and nothing more. On the GoHighLevel side, the lead workflow creates the opportunity the moment the form is submitted, so every new lead is on the pipeline from the start. In practice, it means an owner can share leads with a subcontractor or a reporting sheet without handing out access to their CRM.
 
 ## Screenshots
 

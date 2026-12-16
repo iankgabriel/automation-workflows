@@ -1,15 +1,15 @@
 # AI Inbox Triage & Routing
 
 **Platform:** Make  
-**Tools:** Router, HTTP, Slack, Webhooks, Groq API, JSON
+**Tools:** Webhooks, Groq, Router, Filters, Slack
 
-Reads every incoming message, labels it as Sales, Support, or Spam, then drafts a reply and posts it to the right Slack channel. Spam is filtered out before the reply step, so it never costs anything to process.
+Reads every incoming message, labels it as Sales, Support, or Spam, then drafts a reply and posts the label and the draft to Slack. Spam is filtered out before the reply step, so it never costs anything to process.
 
 **Result:** Spam is filtered out before the AI writes anything, so it costs nothing to handle
 
 ## Before
 
-- Every message had to be opened and read before anyone knew if it mattered
+- Every message had to be opened before anyone knew if it mattered
 - Sales inquiries sat in the same pile as promotional spam
 - There was no way to see how much of the AI budget went to messages that didn't need a reply
 

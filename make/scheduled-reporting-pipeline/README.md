@@ -1,9 +1,9 @@
 # Scheduled Multi-Source Reporting Pipeline
 
 **Platform:** Make  
-**Tools:** Iterator, Aggregator, Google Sheets, HTTP, Scheduling, Slack, Tools (Set Variable)
+**Tools:** Iterator, Text Aggregator, Google Sheets, HTTP, Scheduling, Slack, Tools (Set Variable)
 
-Runs every morning, pulls data from two public APIs, combines it into one summary, logs it to a Google Sheet, and posts a short digest in Slack.
+Runs every morning at 9, pulls the temperature from Open-Meteo and Bitcoin, Ethereum, and XRP prices from CoinGecko, logs them to a Google Sheet, and posts a short digest in Slack.
 
 **Result:** A daily manual check became a report that shows up on its own
 
